@@ -5,10 +5,12 @@ from typing import Optional
 class ModelProvider(Enum):
     OPENAI = "openai"
     GEMINI = "gemini"
+    OLLAMA = "ollama"
 
 class ModelConfig:
     OPENAI_MODELS = ["gpt-3.5-turbo", "gpt-4"]
     GEMINI_MODELS = ["gemini-pro", "gemini-2.0-flash"]
+    OLLAMA_MODELS = ["llama2", "mistral"]
 
     @staticmethod
     def get_active_providers() -> list[ModelProvider]:
@@ -33,4 +35,8 @@ class ModelConfig:
             model = os.getenv("GEMINI_MODEL", "gemini-pro")
             if model in ModelConfig.GEMINI_MODELS:
                 return model
-        return None 
+        elif provider == ModelProvider.OLLAMA:
+            model = os.getenv("OLLAMA_MODEL", "llama2")
+            if model in ModelConfig.OLLAMA_MODELS:
+                return model
+        return None

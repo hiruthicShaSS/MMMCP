@@ -3,7 +3,7 @@ from typing import Dict
 import os
 from dotenv import load_dotenv
 import logging
-from models import OpenAIModel, GeminiModel
+from models import OpenAIModel, GeminiModel, OllamaModel
 from models.config import ModelConfig, ModelProvider
 
 logging.basicConfig(
@@ -27,6 +27,8 @@ if ModelProvider.OPENAI in active_providers:
     models['openai'] = OpenAIModel(os.environ.get("OPENAI_API_KEY"))
 if ModelProvider.GEMINI in active_providers:
     models['gemini'] = GeminiModel(os.environ.get("GOOGLE_API_KEY"))
+if ModelProvider.OLLAMA in active_providers:
+    models['ollama'] = OllamaModel()
 
 logger.debug(f"Initialized models: {list(models.keys())}")
 
@@ -49,4 +51,4 @@ async def generate_text(prompt: str) -> Dict[str, str]:
 
 if __name__ == "__main__":
     logger.info("Starting MCP server")
-    mcp.run("streamable-http") 
+    mcp.run("streamable-http")
