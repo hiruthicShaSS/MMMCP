@@ -38,3 +38,9 @@ response = await generate_text(prompt="Tell me a joke")
 print("OpenAI response:", response["openai"])
 print("Gemini response:", response["gemini"])
 ```
+
+## Updates
+
+**January 26th, 2024**
+
+- Added new features and improvements. (Details to be added)
