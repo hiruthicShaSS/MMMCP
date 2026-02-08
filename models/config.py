@@ -20,7 +20,7 @@ class ModelConfig:
         active_providers_list = [provider.strip().lower() for provider in active_providers_str.split(",")]
         if "ollama" not in active_providers_list:
             active_providers_list.append("ollama")
-            active_providers_str = ",".join(active_providers_list)
+        active_providers_str = ",".join(active_providers_list)
         for provider in active_providers_str.split(","):
             try:
                 providers.append(ModelProvider(provider.strip().lower()))
