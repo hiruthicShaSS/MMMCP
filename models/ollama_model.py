@@ -21,6 +21,7 @@ class OllamaModel:
         """Generate text using Ollama"""
         try:
             logger.debug(f"Calling Ollama API with model {self.model_name}")
+            logger.info("Using Ollama model to generate text")
             response = await self.client.generate(model=self.model_name, prompt=prompt)
             text = response['response']
             logger.debug("Ollama response received")
